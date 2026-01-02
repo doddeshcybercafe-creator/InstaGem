@@ -1,0 +1,69 @@
+
+<div class="min-h-screen bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-100 font-sans">
+  
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 z-10">
+    <div class="max-w-md mx-auto h-14 flex items-center justify-between px-4">
+      <h1 class="text-2xl font-bold tracking-tighter" style="font-family: 'Billabong', 'Grand Hotel', cursive;">InstaGem</h1>
+      <div class="flex items-center space-x-4">
+         <!-- Heart Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+        </svg>
+        <!-- Messenger Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="scale(0.8) translate(3, 3)"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Feed -->
+  <main class="pt-14 pb-16 max-w-md mx-auto">
+    <div class="py-2 space-y-4">
+      @for (post of posts(); track post.id) {
+        <app-post [post]="post" (like)="handleLike(post.id)"></app-post>
+      } @empty {
+        <div class="text-center py-20 text-gray-500">
+          <p class="text-lg">No posts yet.</p>
+          <p class="text-sm">Be the first to share something!</p>
+        </div>
+      }
+    </div>
+  </main>
+  
+  <!-- Add Post Modal -->
+  @if(showAddPostModal()) {
+    <app-add-post (close)="showAddPostModal.set(false)" (post)="handlePostAdded($event)"></app-add-post>
+  }
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 z-10">
+    <div class="max-w-md mx-auto h-14 flex items-center justify-around px-4">
+      <!-- Home Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <!-- Search Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <!-- Add Post Button -->
+      <button (click)="showAddPostModal.set(true)" class="text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </button>
+      <!-- Reels Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <!-- Profile Icon -->
+       <div class="h-7 w-7 bg-gray-300 rounded-full">
+         <img src="https://picsum.photos/id/237/50/50" class="rounded-full object-cover h-full w-full" alt="Your profile picture">
+       </div>
+    </div>
+  </nav>
+</div>

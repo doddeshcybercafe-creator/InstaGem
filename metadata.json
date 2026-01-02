@@ -1,0 +1,5 @@
+{
+  "name": "InstaGem",
+  "description": "An Instagram-like web application where you can share photos and get AI-generated captions. Photos are displayed in a feed where others can like them.",
+  "requestFramePermissions": []
+}
